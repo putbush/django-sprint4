@@ -23,8 +23,33 @@ class Migration(migrations.Migration):
                 ('post', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='comments', to='blog.post', verbose_name='Публикация')),
             ],
             options={
+                'ordering': ('created_at',),
                 'verbose_name': 'комментарий',
                 'verbose_name_plural': 'Комментарии',
+            },
+        ),
+        migrations.AlterModelOptions(
+            name='post',
+            options={
+                'ordering': ('-pub_date',),
+                'verbose_name': 'публикация',
+                'verbose_name_plural': 'Публикации',
+            },
+        ),
+        migrations.AlterModelOptions(
+            name='category',
+            options={
+                'ordering': ('created_at',),
+                'verbose_name': 'категория',
+                'verbose_name_plural': 'Категории',
+            },
+        ),
+        migrations.AlterModelOptions(
+            name='location',
+            options={
+                'ordering': ('created_at',),
+                'verbose_name': 'местоположение',
+                'verbose_name_plural': 'Местоположения',
             },
         ),
     ]
